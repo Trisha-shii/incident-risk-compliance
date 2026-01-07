@@ -1,0 +1,10 @@
+Title,Category,Likelihood,Impact,Severity,RiskLevel,Status,Date,ClosedAt
+Bank Balance Theft,Unauthorized Access,4,5,20,Critical,Closed,2026-01-07 16:14,Closed at 2026-01-07 16:14
+Online Money Fraud Scam,Phishing,3,3,9,Medium,Open,2026-01-07 16:15,
+Gmail Password Leaked,Data Breach,3,4,12,High,Closed,2026-01-07 16:20,Closed at 2026-01-07 16:20
+Phone Virus and Hanging Issues,Malware,2,3,6,Medium,Open,2026-01-07 16:24,
+Deep Fakes,Data Breach,2,4,8,Medium,Open,2026-01-07 16:27,
+Repeated Login Failures,Unauthorized Access,2,2,4,Low,Closed,2026-01-07 16:40,Closed at 2026-01-07 16:40
+RansomWare Alert,Malware,5,5,25,Critical,Open,2026-01-07 19:59,
+Trojan Detected,Malware,4,3,12,High,Open,2026-01-07 20:10,
+Cloud Storage Exposure,Data Breach,3,4,12,High,Open,2026-01-07 20:22,

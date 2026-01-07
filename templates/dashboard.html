@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Incident Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 8px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+        }
+
+        .badge-open {
+            background: red;
+            color: white;
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .badge-closed {
+            background: green;
+            color: white;
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .btn-close {
+            background: #111827;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📊 Incident Analytics</h2>
+<ul>
+    <li>Low: {{ stats.Low }}</li>
+    <li>Medium: {{ stats.Medium }}</li>
+    <li>High: {{ stats.High }}</li>
+    <li>Critical: {{ stats.Critical }}</li>
+</ul>
+
+<h3>📈 Incident Trends (Per Day)</h3>
+<ul>
+{% for day, count in trends.items() %}
+    <li>{{ day }} → {{ count }} incidents</li>
+{% endfor %}
+</ul>
+
+<h2>🛡 Incident Dashboard</h2>
+
+<form method="get">
+    Risk Level:
+    <select name="risk">
+        <option value="">All</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+        <option>Critical</option>
+    </select>
+
+    Status:
+    <select name="status">
+        <option value="">All</option>
+        <option>Open</option>
+        <option>Closed</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Severity</th>
+        <th>Risk Level</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Compliance</th>
+        <th>Action</th>
+    </tr>
+
+{% for i in incidents %}
+    <tr>
+        <td>{{ i.Title }}</td>
+        <td>{{ i.Category }}</td>
+        <td>{{ i.Severity }}</td>
+
+        <td style="font-weight:bold;
+            color:
+            {% if i.RiskLevel == 'Low' %}green
+            {% elif i.RiskLevel == 'Medium' %}orange
+            {% elif i.RiskLevel == 'High' %}red
+            {% else %}darkred
+            {% endif %}
+        ">
+            {{ i.RiskLevel }}
+        </td>
+
+        <td>
+            {% if i.Status == 'Open' %}
+                <span class="badge-open">Open</span>
+            {% else %}
+                <span class="badge-closed">Closed</span>
+            {% endif %}
+        </td>
+
+        <td>{{ i.Date }}</td>
+
+        <td>
+            ISO: {{ i.compliance.get("ISO 27001") }}<br>
+            NIST: {{ i.compliance.get("NIST") }}
+        </td>
+
+        <td>
+            {% if i.Status == 'Open' %}
+                <a class="btn-close" href="/close/{{ loop.index }}">Close</a>
+            {% else %}
+                —
+            {% endif %}
+        </td>
+    </tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/export">⬇ Export CSV</a>
+
+</body>
+</html>

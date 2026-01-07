@@ -1,0 +1,11 @@
+Title,Category,Likelihood,Impact
+Credential Stuffing Attempt,Unauthorized Access,4,4
+Suspicious Email Campaign,Phishing,2,3
+Ransomware Alert,Malware,5,5
+Cloud Storage Exposure,Data Breach,3,4
+Repeated Login Failures,Unauthorized Access,2,2
+Fake Invoice Email,Phishing,3,3
+Trojan Detected,Malware,4,3
+Employee Data Leak,Data Breach,4,5
+Privilege Misuse,Unauthorized Access,3,4
+Malicious Link Clicked,Phishing,2,4

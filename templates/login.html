@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+
+<h2>🔐 Incident System Login</h2>
+
+<form method="post">
+    <input name="username" placeholder="Username" required><br><br>
+    <input name="password" type="password" placeholder="Password" required><br><br>
+    <button type="submit">Login</button>
+</form>
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+
+<p>
+<b>Demo Accounts:</b><br>
+Admin → admin / admin123<br>
+Analyst → analyst / analyst123
+</p>
+
+</body>
+</html>
